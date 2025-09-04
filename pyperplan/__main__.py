@@ -93,7 +93,7 @@ def main():
     search = SEARCHES[args.search]
     heuristic = HEURISTICS[args.heuristic] if args.heuristic != "hffpo" else HEURISTICS["hff"]
 
-    if args.search in ["bfs", "ids", "sat"]:
+    if args.search in ["bfs", "ids", "sat", "zg"]:
         heuristic = None
 
     logging.info("using search: %s" % search.__name__)
