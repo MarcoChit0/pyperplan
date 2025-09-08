@@ -154,17 +154,16 @@ def zhu_givan(planning_task: Task):
         if lm.label == "and" and isinstance(lm.object, Operator):
             print(f"{lm.object.name}")
     print("</landmarks-set>")
-    print("<landmarks-ordering>")
+    print("<landmark-ordering-constraints>")
     for lm in goal_landmarks:
         if lm.label == "and" and isinstance(lm.object, Operator):
             first = True
+            requirements = []
             for dep in landmarks[lm]:
                 if dep in goal_landmarks and dep.label == "and" and isinstance(dep.object, Operator):
                     if dep != lm:
-                        if first:
-                            print(f"# {lm.object.name}")
-                            first = False
-                        print(f"{lm.object.name} -> {dep.object.name}")
-    print("</landmarks-ordering>")
-
-    exit(1)
+                        requirements.append(dep.object.name)
+            if requirements:
+                print(f"{lm.object.name}: {{{', '.join(requirements)}}}")
+    print("</landmark-ordering-constraints>")
+    return None
