@@ -22,11 +22,11 @@ def get_action_landmarks(task):
     action_landmarks = []
     task = _get_relaxed_task(task)
     for op in task.operators:
-        current_state = task.initial_state
+        current_state = task.initial_state.copy()
         goal_reached = current_state >= task.goals
 
         while not goal_reached:
-            previous_state = current_state
+            previous_state = current_state.copy()
             for _op in task.operators:
                 if op != _op and _op.applicable(current_state):
                     current_state = _op.apply(current_state)
