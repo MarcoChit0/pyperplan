@@ -107,13 +107,8 @@ def zhu_givan(task: Task):
     goal_landmarks = set()
     for goal in task.goals:
         goal_landmarks.update(landmarks[fact_to_node_map[goal]])
-    
-    print("<landmarks-set>")
-    for lm in goal_landmarks:
-        if lm.label == "and" and isinstance(lm.object, Operator):
-            print(f"{lm.object.name}")
-    print("</landmarks-set>")
-    print("<landmark-ordering-constraints>")
+
+    print("<landmarks>")
     for lm in goal_landmarks:
         if lm.label == "and" and isinstance(lm.object, Operator):
             requirements = []
@@ -123,5 +118,7 @@ def zhu_givan(task: Task):
                         requirements.append(dep.object.name)
             if requirements:
                 print(f"{lm.object.name}: {{{', '.join(requirements)}}}")
-    print("</landmark-ordering-constraints>")
+            else:
+                print(f"{lm.object.name}: {{}}")
+    print("</landmarks>")
     return None

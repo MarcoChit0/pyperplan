@@ -43,10 +43,10 @@ class ActionLandmarkHeuristic(Heuristic):
     def __init__(self, task):
         self.task = task
         self.action_landmarks = get_action_landmarks(task)
-        print("<landmarks-set>")
+        print("<landmarks>")
         for op in self.action_landmarks:
             print(f"{op.name}")
-        print("</landmarks-set>")
+        print("</landmarks>")
         exit(0)
 
 
